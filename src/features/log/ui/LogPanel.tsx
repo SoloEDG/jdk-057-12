@@ -21,7 +21,18 @@ export function LogPanel({
               <span className="mono">T+{entry.time}s</span>
               <span>{entry.text}</span>
               {entry.observation && (
-                <button onClick={() => review(entry.observation!)}>复看原始观测</button>
+                <>
+                  <span className="mono coverage">
+                    权重 [{entry.observation.weightLow.toFixed(3)}, {entry.observation.weightHigh.toFixed(3)}]
+                    {" · "}
+                    {entry.observation.status === "valid"
+                      ? "已证有效"
+                      : entry.observation.status === "blocked"
+                        ? "已证被遮挡"
+                        : "尚未判明"}
+                  </span>
+                  <button onClick={() => review(entry.observation!)}>复看原始观测</button>
+                </>
               )}
             </li>
           ))}

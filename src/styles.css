@@ -843,3 +843,116 @@ meter {
   color: var(--text);
   background: var(--base);
 }
+
+/* ---------- finite-beam coverage additions ---------- */
+.certificate dl > div {
+  align-items: baseline;
+}
+.verdict-valid {
+  color: #a1e2c5;
+}
+.verdict-blocked {
+  color: #ffb9a5;
+}
+.verdict-undecided {
+  color: var(--accent);
+}
+.bar {
+  position: relative;
+  height: 12px;
+  margin: 14px 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: #0b1524;
+  overflow: hidden;
+}
+.bar-full {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #223350, #2c4468);
+}
+.bar-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #e4c173, #c99a4d);
+  opacity: 0.75;
+}
+.bar-threshold {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: #ff8f6d;
+}
+.certificate-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.status-strip {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+}
+.status-strip button {
+  min-height: 52px;
+  padding: 5px 3px;
+  display: grid;
+  gap: 2px;
+  border-radius: 4px;
+  font-size: 9px;
+}
+.status-strip button span {
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.status-strip button strong {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+}
+.strip-valid {
+  border-color: #4f9a74 !important;
+  background: #1c3a2c !important;
+  color: #a1e2c5;
+}
+.strip-blocked {
+  border-color: #8f4d40 !important;
+  background: #3a201b !important;
+  color: #ffb9a5;
+}
+.strip-undecided {
+  border-color: #7a6533 !important;
+  background: #33290f !important;
+  color: var(--accent);
+}
+.strip-panel .actions {
+  margin-top: 12px;
+}
+.coverage-note {
+  border-left: 2px solid var(--accent);
+  padding-left: 10px;
+  margin-bottom: 6px;
+}
+.observation-log .coverage {
+  color: var(--accent);
+  font-size: 10px;
+}
+.setup-panel dl.compact {
+  margin: 8px 0 0;
+}
+.setup-panel dl.compact > div {
+  padding: 6px 0;
+}
+.certificate .hint {
+  margin-top: 8px;
+}
+.warning {
+  margin-top: 10px;
+}
+.strip-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
